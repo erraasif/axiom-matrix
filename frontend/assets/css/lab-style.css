@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Axiom Matrix // CSS Core Configuration & Spatial Layout
+   ========================================================================== */
+
+:root {
+    --bg-obsidian: #0A0A0C;
+    --panel-obsidian: #111115;
+    --accent-crimson: #FF3E6C;
+    --accent-crimson-dim: rgba(255, 62, 108, 0.15);
+    --border-industrial: #222226;
+    --border-glow: rgba(255, 62, 108, 0.25);
+    --text-primary: #F3F4F6;
+    --text-muted: #6B7280;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --blur-intensity: blur(8px);
+    --transition-speed: 0.2s;
+}
+
+/* Strict High-Contrast Light Mode Override */
+body.light-override {
+    --bg-obsidian: #FFFFFF;
+    --panel-obsidian: #F8FAFC;
+    --accent-crimson: #D01C4B;
+    --accent-crimson-dim: rgba(208, 28, 75, 0.08);
+    --border-industrial: #E2E8F0;
+    --border-glow: transparent;
+    --text-primary: #0F172A;
+    --text-muted: #475569;
+    --blur-intensity: none !important;
+}
+
+/* Reset & Baseline */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+/* Header Integration */
+.lab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border-industrial);
+    background-color: var(--panel-obsidian);
+    height: 60px;
+}
+
+.brand-label {
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.brand-label span {
+    color: var(--accent-crimson);
+}
+
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid var(--accent-crimson);
+    color: var(--accent-crimson);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--accent-crimson);
+    color: #FFFFFF;
+}
+
+/* 50/50 Symmetric Horizontal Flex Layout */
+.lab-container {
+    display: flex;
+    flex-direction: row;
+    min-height: calc(100vh - 60px);
+    width: 100%;
+}
+
+/* Symmetric Sub-sections */
+.vector-accelerator, .log-terminal {
+    flex: 1;
+    width: 50%;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-right: 1px solid var(--border-industrial);
+    overflow-y: auto;
+}
+
+.log-terminal {
+    border-right: none;
+}
+
+/* UI Panel Container styling */
+.panel-card {
+    background-color: var(--panel-obsidian);
+    border: 1px solid var(--border-industrial);
+    border-top: 2px solid var(--accent-crimson);
+    padding: 1.5rem;
+    position: relative;
+    backdrop-filter: var(--blur-intensity);
+}
+
+.panel-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.panel-title::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-crimson);
+}
+
+/* Vector Accelerator Upload / Radar Bounding Box */
+.radar-upload-container {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    background: #000000;
+    border: 1px dashed var(--accent-crimson);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Radar Canvas positioning */
+#radar-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.upload-overlay {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    background: rgba(10, 10, 12, 0.75);
+    border: 1px solid var(--border-industrial);
+    backdrop-filter: var(--blur-intensity);
+}
+
+body.light-override .upload-overlay {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.file-input-hidden {
+    display: none;
+}
+
+.custom-upload-btn {
+    display: inline-block;
+    background-color: var(--accent-crimson);
+    color: #FFFFFF;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-top: 1rem;
+    transition: transform 0.1s ease;
+}
+
+.custom-upload-btn:active {
+    transform: scale(0.98);
+}
+
+/* Telemetry Counter Metrics */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.metric-node {
+    background: var(--bg-obsidian);
+    border: 1px solid var(--border-industrial);
+    padding: 1rem;
+    text-align: center;
+}
+
+.metric-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-crimson);
+}
+
+.metric-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* Inputs & Form styling */
+.text-area-input {
+    width: 100%;
+    background-color: var(--bg-obsidian);
+    border: 1px solid var(--border-industrial);
+    color: var(--text-primary);
+    padding: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    resize: none;
+    outline: none;
+}
+
+.text-area-input:focus {
+    border-color: var(--accent-crimson);
+}
+
+.action-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Grounded Log Terminal Query Output Layout */
+.query-output-block {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    height: 250px;
+}
+
+.terminal-log-output {
+    flex: 1;
+    background-color: #000000;
+    border: 1px solid var(--border-industrial);
+    padding: 1rem;
+    overflow-y: auto;
+    font-size: 0.75rem;
+    color: #4AF626; /* Classic terminal green contrast */
+}
+
+body.light-override .terminal-log-output {
+    background-color: #F1F5F9;
+    color: #0F172A;
+}
+
+.citation-matrix-panel {
+    width: 200px;
+    border-left: 1px solid var(--border-industrial);
+    padding-left: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.citation-node {
+    background: var(--bg-obsidian);
+    border: 1px solid var(--border-industrial);
+    padding: 0.5rem;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.citation-node:hover {
+    border-color: var(--accent-crimson);
+    color: var(--accent-crimson);
+}
+
+/* Micro-frontend custom status alerts */
+.alert-status {
+    font-size: 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border-industrial);
+    margin-top: 1rem;
+    display: none;
+}
+
+.alert-success {
+    border-color: #10B981;
+    color: #10B981;
+}
+
+.alert-error {
+    border-color: var(--accent-crimson);
+    color: var(--accent-crimson);
+}
+
+/* Adaptive mobile layout adjustments */
+@media (max-width: 1024px) {
+    .lab-container {
+        flex-direction: column;
+    }
+    .vector-accelerator, .log-terminal {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-industrial);
+    }
+}

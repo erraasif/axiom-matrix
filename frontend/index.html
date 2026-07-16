@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom Matrix // Semantic Spatial Lab</title>
+    <!-- CSS Core Telemetry Sheets Linkage -->
+    <link rel="stylesheet" href="assets/css/lab-style.css">
+    <!-- Embedded Font Imports -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Integration Header Control Interface -->
+    <header class="lab-header">
+        <div class="brand-label">
+            AXIOM MATRIX // <span>SEMANTIC SPATIAL LAB</span>
+        </div>
+        <div>
+            <button id="theme-toggle" class="theme-toggle-btn">ACTIVATE LIGHTMODE</button>
+        </div>
+    </header>
+
+    <!-- Symmetric Horizontal Grid Main Layout -->
+    <main class="lab-container">
+
+        <!-- Column 1: The Vector Accelerator (Input Operations) -->
+        <section class="vector-accelerator">
+            
+            <div class="panel-card">
+                <h2 class="panel-title">Vector Accelerator Field Visualizer</h2>
+                
+                <!-- Bounding Radar Drag & Drop Target Panel -->
+                <div id="radar-dropzone" class="radar-upload-container">
+                    <!-- HTML5 Vector Scanner Canvas Element -->
+                    <canvas id="radar-canvas"></canvas>
+                    
+                    <div class="upload-overlay">
+                        <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-primary); margin-bottom: 0.5rem;">
+                            DROP STREAMING METRIC FILES HERE
+                        </div>
+                        <div style="font-size: 0.65rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                            RAW MULTIPART TEXT OR IMAGE VECTORS ACCEPTED
+                        </div>
+                        <input type="file" id="raw-file-input" class="file-input-hidden">
+                        <button id="trigger-upload-btn" class="custom-upload-btn">SELECT FILE TARGET</button>
+                    </div>
+                </div>
+
+                <div id="upload-status-alert" class="alert-status"></div>
+            </div>
+
+            <div class="panel-card">
+                <h2 class="panel-title">Direct Vector Parameter Entry</h2>
+                <div style="margin-bottom: 1rem;">
+                    <label style="font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.5rem;">
+                        RAW DESCRIPTOR MATRIX PARAMETERS (JSON or Text Array format)
+                    </label>
+                    <textarea id="vector-raw-data" class="text-area-input" rows="5" placeholder='{"vectors": [0.334, -0.198, 0.902, 0.441, -0.667]}'></textarea>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Column 2: Grounded Log Terminal (Processing Operations) -->
+        <section class="log-terminal">
+
+            <!-- Telemetry HUD Indicator Panels -->
+            <div class="metrics-grid">
+                <div class="metric-node">
+                    <div id="count-active-vectors" class="metric-value">1024</div>
+                    <div class="metric-label">Active Vectors</div>
+                </div>
+                <div class="metric-node">
+                    <div id="count-processed-requests" class="metric-value">489</div>
+                    <div class="metric-label">Requests Processed</div>
+                </div>
+                <div class="metric-node">
+                    <div id="count-latency" class="metric-value">45ms</div>
+                    <div class="metric-label">Network Latency</div>
+                </div>
+            </div>
+
+            <!-- Query Entry Panel Layout -->
+            <div class="panel-card">
+                <h2 class="panel-title">Query Semantic Spatial Engine</h2>
+                <div style="margin-bottom: 1rem;">
+                    <textarea id="query-prompt-input" class="text-area-input" rows="3" placeholder="Enter prompting search query payload for nearest neighbor indexing..."></textarea>
+                </div>
+                <div class="action-row">
+                    <button id="run-query-btn" class="custom-upload-btn">EXECUTE SPATIAL RUN</button>
+                </div>
+                <div id="query-status-alert" class="alert-status"></div>
+            </div>
+
+            <!-- Unified Logs Terminal & Citations Panel Group -->
+            <div class="panel-card" style="flex: 1; display: flex; flex-direction: column;">
+                <h2 class="panel-title">Interactive Log Workspace & Citations</h2>
+                
+                <div class="query-output-block">
+                    <!-- Real-time raw log outputs terminal -->
+                    <div id="terminal-log-output" class="terminal-log-output">
+                        <div>[SYSTEM INITIATED] Standalone Semantic Micro-Frontend Client Online.</div>
+                        <div>[SYSTEM WARNING] API Gateway connection default is http://127.0.0.1:8000. Fallback execution simulation available.</div>
+                    </div>
+                    
+                    <!-- Dynamic relative citation references map panel -->
+                    <div id="citation-matrix" class="citation-matrix-panel">
+                        <div class="citation-node">
+                            <strong>REF-001</strong><br>
+                            <span style="color: var(--accent-crimson); font-size: 0.65rem;">S_Distance: 0.000</span><br>
+                            <span style="color: var(--text-muted); font-size: 0.6rem;">Initialize System Log Record</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript Module Injections -->
+    <script src="assets/js/matrix-3d.js" defer></script>
+    <script src="assets/js/gateway-api.js" defer></script>
+</body>
+</html>
